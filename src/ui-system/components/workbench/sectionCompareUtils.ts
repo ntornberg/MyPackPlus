@@ -52,7 +52,9 @@ export function sectionMeetingLines(
   }));
 }
 
-export function linkedMeetingFromLab(lab: ModifiedSection): SectionLinkedMeeting {
+export function linkedMeetingFromLab(
+  lab: ModifiedSection,
+): SectionLinkedMeeting {
   return {
     dayTime: lab.dayTime,
     location: lab.location,

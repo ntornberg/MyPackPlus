@@ -1,8 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+
 import type { ModifiedSection } from "../../../course-management/types/section";
 import { GradeCard } from "../../../degree-planning/components/DegreeAuditCards/GradeCard";
 import type { GradeData } from "../../../types/api";
+
 import { SectionCompareCard } from "./SectionCompareCard";
 
 const grade: GradeData = {

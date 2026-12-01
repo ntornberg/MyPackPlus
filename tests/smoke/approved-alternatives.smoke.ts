@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import type { DegreeAudit } from "../../src/degree-planning/services/degreeAudit";
 import type { RequirementChoices } from "../../src/degree-planning/services/requirementChoices";
 

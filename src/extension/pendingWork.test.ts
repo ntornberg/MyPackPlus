@@ -1,8 +1,12 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { trackWork, waitForIdle, whenNoCartWork } from "./pendingWork";
 
 describe("pending work", () => {
+  // Node 24.5+ ships navigator.locks; cover the single-context fallback.
+  beforeEach(() => vi.stubGlobal("navigator", {}));
+  afterEach(() => vi.unstubAllGlobals());
+
   it("resolves idle only after every tracked task settles", async () => {
     await expect(waitForIdle()).resolves.toBeUndefined();
 

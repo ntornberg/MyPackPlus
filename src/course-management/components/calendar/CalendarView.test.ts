@@ -232,10 +232,7 @@ it("does not flag a pinned section as conflicting with its own cart copy", async
       await loadCartScheduleEvents(),
     ),
   );
-  expect(events.map(({ subj }) => subj)).toEqual([
-    "CSC 316",
-    "MA 305 Lecture",
-  ]);
+  expect(events.map(({ subj }) => subj)).toEqual(["CSC 316", "MA 305 Lecture"]);
   // The real overlap with a different class is still reported.
   expect(events[0].days.find((d) => d.day === "Mon")?.conflictsWith).toEqual([
     "MA 305 Lecture",

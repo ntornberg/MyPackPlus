@@ -40,7 +40,11 @@ export async function forceUpdateCheck(): Promise<ForceUpdateCheckResult> {
   try {
     await chrome.storage.local.set({ [LAST_CHECK_KEY]: Date.now() });
     const result = await chrome.runtime.requestUpdateCheck();
-    AppLogger.info("[Updates] Forced update check:", result.status, result.version);
+    AppLogger.info(
+      "[Updates] Forced update check:",
+      result.status,
+      result.version,
+    );
     return result.status;
   } catch (error) {
     AppLogger.warn("[Updates] Forced update check failed", error);

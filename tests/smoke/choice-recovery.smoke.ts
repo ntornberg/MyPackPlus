@@ -1,3 +1,4 @@
+/* eslint-disable import/no-unresolved -- page.evaluate imports resolve on the Vite dev server */
 import { expect, test, type Page, type Route } from "@playwright/test";
 const requirementFixture = (requirement: string) => ({
   requirement,

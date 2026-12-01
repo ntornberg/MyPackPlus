@@ -113,7 +113,10 @@ export const stagingInstructors: V2Instructor[] = ROSTER.map(buildInstructor);
 const byUnityId = new Map(stagingInstructors.map((i) => [i.unity_id!, i]));
 // MyPack writes "Last,First"; the roster spaces it as "Last, First".
 const nameKey = (name: string) =>
-  name.replace(/\s*,\s*/, ",").trim().toLowerCase();
+  name
+    .replace(/\s*,\s*/, ",")
+    .trim()
+    .toLowerCase();
 const byName = new Map(
   stagingInstructors.map((i) => [nameKey(i.instructor_name), i]),
 );

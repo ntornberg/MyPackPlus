@@ -25,7 +25,9 @@ const SITE_KEYS = [
 /** Every revision of the per-tab course section cache (see useCourseSections). */
 const COURSE_CACHE_PREFIX = "mypack-course-sections-";
 
-let initialization: Promise<{ revision: number; migrated: boolean }> | undefined;
+let initialization:
+  | Promise<{ revision: number; migrated: boolean }>
+  | undefined;
 
 /** One worker-owned barrier for installs, updates, and racing frame startups. */
 export function initializeBackgroundStorage() {
@@ -68,7 +70,9 @@ export async function reloadMyPackTabs(
   const targets = tabs ?? (await queryMyPackTabs());
   // A closed or inaccessible tab must not prevent the remaining tabs refreshing.
   await Promise.allSettled(
-    targets.filter((tab) => tab.id !== undefined).map((tab) => chrome.tabs.reload(tab.id!)),
+    targets
+      .filter((tab) => tab.id !== undefined)
+      .map((tab) => chrome.tabs.reload(tab.id!)),
   );
 }
 
@@ -90,11 +94,14 @@ export function refreshMigratedTabs(): Promise<void> {
 }
 
 function clearSiteKeys(storage: Storage, cachesOnly = false): void {
-  const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index));
+  const keys = Array.from({ length: storage.length }, (_, index) =>
+    storage.key(index),
+  );
   for (const key of keys) {
     if (
       key &&
-      ((!cachesOnly && SITE_KEYS.includes(key)) || key.startsWith(COURSE_CACHE_PREFIX))
+      ((!cachesOnly && SITE_KEYS.includes(key)) ||
+        key.startsWith(COURSE_CACHE_PREFIX))
     ) {
       storage.removeItem(key);
     }
@@ -110,21 +117,27 @@ function clearCachesOnVersionChange(storage: Storage, version: string): void {
 
 /** Website storage is shared with MyPack: remove only our exact keys/prefix. */
 export async function initializePageStorage(): Promise<void> {
-  const result = await chrome.runtime.sendMessage({ type: STORAGE_READY_MESSAGE });
+  const result = await chrome.runtime.sendMessage({
+    type: STORAGE_READY_MESSAGE,
+  });
   if (!result?.success || result.revision !== STORAGE_REVISION) {
     throw new Error(result?.error || "Extension storage initialization failed");
   }
   const { [RESET_KEY]: resetAt } = await chrome.storage.local.get(RESET_KEY);
   await navigator.locks.request(MIGRATION_LOCK, async () => {
-    if (Number(localStorage.getItem(REVISION_KEY)) < STORAGE_REVISION ||
-        !localStorage.getItem(REVISION_KEY)) {
+    if (
+      Number(localStorage.getItem(REVISION_KEY)) < STORAGE_REVISION ||
+      !localStorage.getItem(REVISION_KEY)
+    ) {
       clearSiteKeys(localStorage);
       await resetCacheDatabase(STORAGE_REVISION);
       localStorage.setItem(REVISION_KEY, String(STORAGE_REVISION));
     }
     // sessionStorage is independent for each tab, even after the origin migrated.
-    if (Number(sessionStorage.getItem(REVISION_KEY)) < STORAGE_REVISION ||
-        !sessionStorage.getItem(REVISION_KEY)) {
+    if (
+      Number(sessionStorage.getItem(REVISION_KEY)) < STORAGE_REVISION ||
+      !sessionStorage.getItem(REVISION_KEY)
+    ) {
       clearSiteKeys(sessionStorage);
       sessionStorage.setItem(REVISION_KEY, String(STORAGE_REVISION));
     }

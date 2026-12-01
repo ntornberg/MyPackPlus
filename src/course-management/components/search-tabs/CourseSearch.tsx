@@ -91,7 +91,10 @@ export default function CourseSearch({
   previewCallback.current = onPreviewSectionChange;
   useEffect(() => {
     previewCallback.current(null);
-  }, [courseSearchData.selectedTerm, courseSearchData.selectedCourseInfo?.code]);
+  }, [
+    courseSearchData.selectedTerm,
+    courseSearchData.selectedCourseInfo?.code,
+  ]);
 
   const handleTermChange = (value: string | null) =>
     setCourseSearchTabData({ selectedTerm: value, instructorFilter: null });
@@ -154,7 +157,9 @@ export default function CourseSearch({
         : isLoading
           ? "Loading sections…"
           : selectedCourse
-            ? selectedCourse.catalogNum ? "No sections found for this course and term." : "This is a course placeholder. Select a specific course to load sections."
+            ? selectedCourse.catalogNum
+              ? "No sections found for this course and term."
+              : "This is a course placeholder. Select a specific course to load sections."
             : "Find a course by code, title, or topic to see its sections.";
   const controlsPanel = (
     <PlannerPanel
@@ -276,10 +281,7 @@ export default function CourseSearch({
     courseData?.sections && Object.keys(courseData.sections).length > 0;
 
   const resultsPanel = (
-    <PlannerPanel
-      title={null}
-      contentClassName="min-w-0 space-y-3"
-    >
+    <PlannerPanel title={null} contentClassName="min-w-0 space-y-3">
       {hasSectionResults ? (
         <FieldGroup className="mb-4 grid grid-cols-1 gap-4 @min-[640px]:grid-cols-2">
           <Field>
